@@ -9,7 +9,7 @@ BLUE := \033[34m
 RESET := \033[0m
 
 # Commands configuration
-COMPOSE_CMD = COMPOSE_PROJECT_NAME=$(PROJECT_NAME) docker compose -f docker-compose.dev.yml
+COMPOSE_CMD = COMPOSE_PROJECT_NAME=$(PROJECT_NAME) docker-compose -f docker-compose.dev.yml
 EXEC_CMD = $(COMPOSE_CMD) exec app
 
 .PHONY: help build rebuild stop start restart logs shell console format test test_fast db_reset migrate clean clean_volumes

@@ -18,7 +18,7 @@ services:
       DATABASE_NAME: ${DATABASE_NAME}
       DATABASE_PORT: ${DATABASE_PORT}
       DATABASE_HOST: ${DATABASE_HOST}
-      DOCKER_CONTAINER: true
+      DOCKER_CONTAINER: "true"
     depends_on:
       - db
 
@@ -52,7 +52,7 @@ services:
       DATABASE_NAME: ${DATABASE_NAME}_test
       DATABASE_PORT: ${DATABASE_PORT}
       DATABASE_HOST: ${DATABASE_HOST}
-      DOCKER_CONTAINER: true
+      DOCKER_CONTAINER: "true"
     command: sleep infinity
     depends_on:
       - db

@@ -389,6 +389,9 @@ nav.pagy a.current {
 }
 
 /* Beacon Configuration Admin View styles */
+.beacon-nowrap{
+    white-space: nowrap;
+}
 .beacon-online {
     display: inline-block;
     width: 10px;

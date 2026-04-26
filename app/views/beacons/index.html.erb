@@ -58,7 +58,7 @@
                   <td class="table-cell">
                     <div class="flex items-center gap-2">
                       <span class="<%= beacon.revoked? ? 'beacon-offline' : 'beacon-online' %>"></span>
-                      <span style="white-space: nowrap;" class="text-xs font-medium <%= beacon.revoked? ? 'text-red-700' : 'text-green-700' %>">
+                      <span class="beacon-nowrap text-xs font-medium <%= beacon.revoked? ? 'text-red-700' : 'text-green-700' %>">
                         <%= beacon.revoked? ? 'Revoked' : 'Active' %>
                       </span>
                     </div>

@@ -55,3 +55,14 @@ class ProvidersController < ApplicationController
       params.expect(provider: [ :name, :provider_type, :file_name_prefix, region_ids: [] ])
     end
 end
+
+
+def provider_params
+  allowed = [:name, :provider_type]
+
+  if action_name == "create" || @provider.topics.empty?
+    allowed << :file_name_prefix
+  end
+
+  params.require(:provider).permit(allowed)
+end

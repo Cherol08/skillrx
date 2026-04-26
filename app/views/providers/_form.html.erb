@@ -28,7 +28,20 @@
             class: "input-field bg-gray-50" %>
         <p class="help-text">The type or category of healthcare provider.</p>
       </div>
-
+      <!-- File Name Prefix -->
+      <% if provider.new_record? || provider.topics.empty? %>
+        <div>
+          <%= form.label :file_name_prefix, class: "input-label" do %>
+            File Name Prefix
+          <% end %>
+          <%= form.text_field :file_name_prefix,
+            placeholder: "Enter prefix used for file storage",
+            class: "input-field bg-gray-50" %>
+          <p class="help-text">
+            Used to coordinate file storage. Cannot be changed once topics exist.
+          </p>
+        </div>
+      <% end %>
       <!-- Regions -->
       <div>
         <%= form.label :region, class: "input-label" do %>
@@ -41,7 +54,6 @@
         <p class="help-text">Select one or more regions this provider serves. Hold Ctrl/Cmd to select multiple.</p>
       </div>
     </div>
-
     <div class="flex justify-between items-center pt-8 border-t border-gray-100 mt-8">
       <div class="flex gap-4">
         <%= form.submit (provider.persisted? ? "Update Provider" : "Create Provider"),
@@ -49,7 +61,6 @@
         <%= link_to "Cancel", providers_path,
             class: "bg-gray-100 text-gray-500 font-semibold py-3 px-8 rounded-lg no-underline text-sm transition-all hover:bg-gray-200" %>
       </div>
-
       <% if provider.persisted? %>
         <div class="text-gray-500 text-xs">
           Last updated: <%= provider.updated_at.strftime("%B %d, %Y at %I:%M %p") %>

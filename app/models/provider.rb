@@ -26,4 +26,14 @@ class Provider < ApplicationRecord
 
   validates :name, :provider_type, presence: true
   validates :name, uniqueness: true
+
+  # custom validation method for if topics exist
+  validate :file_name_prefix_not_editable_if_topics_exist, on: :update
+
+  def file_name_prefix_not_editable_if_topics_exist
+    if topics.exists? && will_save_change_to_file_name_prefix?
+      errors.add(:file_name_prefix, "cannot be changed when topics exist")
+    end
+  end
+
 end

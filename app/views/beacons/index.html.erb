@@ -39,16 +39,16 @@
     <!-- Beacons Table Card -->
     <div class="card-elevated overflow-hidden">
       <div class="table-container overflow-x-auto">
-        <table class="w-full border-collapse">
+        <table class="w-full border-collapse table-fixed">
           <thead>
             <tr class="table-header">
-              <th class="table-cell text-left">Status</th>
-              <th class="table-cell text-left">Beacon Name</th>
-              <th class="table-cell text-left">Current Manifest Version</th>
-              <th class="table-cell text-left">Latest Manifest Version</th>
-              <th class="table-cell text-left">Up to Date?</th>
-              <th class="table-cell text-left">Last Seen at</th>
-              <th class="table-cell text-left">Last Sync at</th>
+              <th class="table-cell text-left tracking-wider truncate">Status</th>
+              <th class="table-cell text-left truncate">Beacon Name</th>
+              <th class="table-cell text-left truncate">Current Manifest Version</th>
+              <th class="table-cell text-left truncate">Latest Manifest Version</th>
+              <th class="table-cell text-left truncate">Up to Date?</th>
+              <th class="table-cell text-left truncate">Last Seen at</th>
+              <th class="table-cell text-left truncate">Last Sync at</th>
             </tr>
           </thead>
           <tbody>
@@ -58,7 +58,7 @@
                   <td class="table-cell">
                     <div class="flex items-center gap-2">
                       <span class="<%= beacon.revoked? ? 'beacon-offline' : 'beacon-online' %>"></span>
-                      <span class="text-xs font-medium <%= beacon.revoked? ? 'text-red-700' : 'text-green-700' %>">
+                      <span style="white-space: nowrap;" class="text-xs font-medium <%= beacon.revoked? ? 'text-red-700' : 'text-green-700' %>">
                         <%= beacon.revoked? ? 'Revoked' : 'Active' %>
                       </span>
                     </div>
